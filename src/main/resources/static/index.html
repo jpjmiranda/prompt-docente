@@ -5,16 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prompt Docente</title>
   <meta name="description" content="Assistente para professores escreverem prompts melhores para ferramentas de IA generativa.">
+  <script>
+    /* aplica tema e tamanho de letra salvos antes de desenhar a página (evita piscar) */
+    try {
+      if (localStorage.getItem("tema") === "dark") document.documentElement.dataset.theme = "dark";
+      if (localStorage.getItem("fonte") === "grande") document.documentElement.dataset.fonte = "grande";
+    } catch (_) { /* sem armazenamento */ }
+  </script>
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <header class="topo">
   <div class="topo-conteudo">
-    <div class="marca">
-      <span class="marca-icone" aria-hidden="true">✎</span>
-      <div>
-        <h1>Prompt Docente</h1>
-        <p>Escreva prompts melhores para a IA e confira o que ela entrega.</p>
+    <div class="topo-linha">
+      <div class="marca">
+        <span class="marca-icone" aria-hidden="true">✎</span>
+        <div>
+          <h1>Prompt Docente</h1>
+          <p>Escreva prompts melhores para a IA e confira o que ela entrega.</p>
+        </div>
+      </div>
+      <div class="preferencias">
+        <button id="btn-fonte" type="button" aria-pressed="false" title="Aumentar o tamanho da letra">A+ Letra maior</button>
+        <button id="btn-tema" type="button" aria-pressed="false" title="Alternar entre tema claro e escuro">Tema escuro</button>
       </div>
     </div>
     <nav class="abas" role="tablist" aria-label="Seções">

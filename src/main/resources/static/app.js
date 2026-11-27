@@ -33,6 +33,35 @@ function el(tag, props = {}, ...filhos) {
   return n;
 }
 
+/* ---------- preferências: tema e tamanho da letra ---------- */
+const raiz = document.documentElement;
+function guardar(chave, valor) {
+  try { localStorage.setItem(chave, valor); } catch (_) { /* sem armazenamento */ }
+}
+function atualizarBotoesPreferencia() {
+  const escuro = raiz.dataset.theme === "dark";
+  const grande = raiz.dataset.fonte === "grande";
+  const bTema = $("#btn-tema");
+  bTema.textContent = escuro ? "Tema claro" : "Tema escuro";
+  bTema.setAttribute("aria-pressed", String(escuro));
+  const bFonte = $("#btn-fonte");
+  bFonte.textContent = grande ? "A− Letra normal" : "A+ Letra maior";
+  bFonte.setAttribute("aria-pressed", String(grande));
+}
+$("#btn-tema").addEventListener("click", () => {
+  const escuro = raiz.dataset.theme !== "dark";
+  if (escuro) raiz.dataset.theme = "dark"; else delete raiz.dataset.theme;
+  guardar("tema", escuro ? "dark" : "light");
+  atualizarBotoesPreferencia();
+});
+$("#btn-fonte").addEventListener("click", () => {
+  const grande = raiz.dataset.fonte !== "grande";
+  if (grande) raiz.dataset.fonte = "grande"; else delete raiz.dataset.fonte;
+  guardar("fonte", grande ? "grande" : "normal");
+  atualizarBotoesPreferencia();
+});
+atualizarBotoesPreferencia();
+
 /* ---------- abas ---------- */
 const abas = $$('[role="tab"]');
 function abrirAba(aba, foco = false) {
