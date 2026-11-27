@@ -1,0 +1,44 @@
+[
+  {
+    "id": "escape-room",
+    "categoria": "Aula dinâmica",
+    "titulo": "Escape room de frações",
+    "prompt": "Atue como professor de Matemática do 6º ano. Planeje uma aula de 50 minutos sobre frações equivalentes no formato \"escape room\", para 30 alunos divididos em 5 grupos. Inclua: a habilidade da BNCC trabalhada; 4 desafios em sequência, em que cada resposta gera um código que libera o próximo; o tempo de cada etapa; materiais de baixo custo; o papel do professor durante a atividade; e uma pergunta final de reflexão. Use linguagem adequada a alunos de 11 anos e apresente o plano em uma tabela.",
+    "checar": ["Habilidade da BNCC correta", "Respostas e códigos de cada desafio", "Tempo realista para a turma"]
+  },
+  {
+    "id": "rotacao-estacoes",
+    "categoria": "Aula dinâmica",
+    "titulo": "Rotação por estações",
+    "prompt": "Planeje uma aula com rotação por estações para o 9º ano sobre equações do 2º grau (habilidade EF09MA09), para 35 alunos, em 2 aulas de 50 minutos e sem laboratório de informática. Crie 4 estações: desafio-relâmpago, jogo em duplas, problema do cotidiano e verificação com material concreto. Para cada estação, escreva as instruções que ficarão sobre a mesa, o gabarito para o professor e um critério simples de avaliação.",
+    "checar": ["Adequação do conteúdo ao ano", "Contas e gabarito", "Viabilidade com os recursos da escola"]
+  },
+  {
+    "id": "folha-atividades",
+    "categoria": "Material em PDF",
+    "titulo": "Folha de atividades para imprimir",
+    "prompt": "Crie uma folha de atividades para imprimir em A4, para o 5º ano, sobre multiplicação em situações de uma feira livre. Inclua cabeçalho com campos para nome, turma, data e nota; 8 questões em ordem crescente de dificuldade; uma ilustração simples ao lado de cada questão; espaço para os cálculos; um desafio bônus no rodapé; e o gabarito em página separada. Use fonte legível, de tamanho mínimo 12, e um visual que funcione em impressão preto e branco. Não use personagens de filmes, desenhos ou marcas.",
+    "checar": ["Valores e gabarito", "Legibilidade após a impressão", "Ilustrações adequadas e originais"]
+  },
+  {
+    "id": "adaptacao-inclusao",
+    "categoria": "Material em PDF",
+    "titulo": "Adaptação para inclusão",
+    "prompt": "Adapte o texto abaixo para um aluno do 7º ano com dificuldade de leitura: use frases curtas e vocabulário simples, destaque as palavras-chave em negrito, sugira uma imagem para cada parágrafo e crie 3 perguntas de compreensão com alternativas ilustradas. Mantenha os conceitos científicos corretos e não infantilize a linguagem. [colar o texto]",
+    "checar": ["Conceitos preservados", "Adequação ao aluno", "Ausência de dados pessoais do estudante no prompt"]
+  },
+  {
+    "id": "avaliacao-contextualizada",
+    "categoria": "Prova",
+    "titulo": "Avaliação contextualizada",
+    "prompt": "Elabore uma avaliação de Ciências para o 8º ano sobre o sistema circulatório, com 10 questões: 4 de múltipla escolha com situações do cotidiano, 2 de associação com imagens, 2 de interpretação de gráfico, 1 de verdadeiro ou falso com justificativa e 1 questão-desafio em formato de caso para investigar. Indique o nível de dificuldade e a habilidade avaliada em cada questão e inclua a chave de correção, com critérios para as respostas abertas. A prova deve caber em 2 páginas.",
+    "checar": ["Correção científica", "Alternativas sem ambiguidade", "Equilíbrio entre os níveis de dificuldade"]
+  },
+  {
+    "id": "prova-missao",
+    "categoria": "Prova",
+    "titulo": "Prova em formato de missão",
+    "prompt": "Transforme a lista de exercícios abaixo em uma prova no formato de missão: cada bloco de questões é uma fase, com nome, pontuação e uma narrativa curta que liga as fases. Não altere os conteúdos nem o nível de dificuldade. Gere também uma versão B, com as mesmas habilidades e valores diferentes, para reduzir a cola. [colar a lista]",
+    "checar": ["Equivalência entre as versões A e B", "Pontuação total", "Clareza dos enunciados"]
+  }
+]

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Docente</title>
+  <meta name="description" content="Assistente para professores escreverem prompts melhores para ferramentas de IA generativa.">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="topo-conteudo">
+    <div class="marca">
+      <span class="marca-icone" aria-hidden="true">✎</span>
+      <div>
+        <h1>Prompt Docente</h1>
+        <p>Escreva prompts melhores para a IA e confira o que ela entrega.</p>
+      </div>
+    </div>
+    <nav class="abas" role="tablist" aria-label="Seções">
+      <button role="tab" id="aba-analisar" aria-controls="painel-analisar" aria-selected="true">Analisar meu prompt</button>
+      <button role="tab" id="aba-montar" aria-controls="painel-montar" aria-selected="false" tabindex="-1">Montar do zero</button>
+      <button role="tab" id="aba-modelos" aria-controls="painel-modelos" aria-selected="false" tabindex="-1">Modelos prontos</button>
+      <button role="tab" id="aba-checar" aria-controls="painel-checar" aria-selected="false" tabindex="-1">Como checar</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ANALISAR -->
+  <section id="painel-analisar" role="tabpanel" aria-labelledby="aba-analisar" class="painel">
+    <div class="grade">
+      <div class="cartao">
+        <label for="entrada-prompt" class="rotulo">Cole ou escreva o prompt que você mandaria para a IA</label>
+        <textarea id="entrada-prompt" rows="9" maxlength="8000"
+                  placeholder="Ex.: faça uma prova de frações para o 6º ano"></textarea>
+        <div class="linha-acoes">
+          <span id="contador" class="discreto">0 / 8000</span>
+          <div class="botoes">
+            <button id="btn-exemplo" class="secundario" type="button">Usar um exemplo</button>
+            <button id="btn-analisar" class="primario" type="button">Analisar</button>
+          </div>
+        </div>
+        <p class="discreto aviso-privacidade">Não use nomes, documentos ou laudos de alunos. O site avisa se encontrar algum.</p>
+      </div>
+
+      <div id="resultado" class="cartao resultado" hidden aria-live="polite">
+        <div class="placar">
+          <div class="medidor" id="medidor" role="img" aria-label="Nota do prompt">
+            <span id="nota">0</span><small>/100</small>
+          </div>
+          <div>
+            <h2 id="nivel">—</h2>
+            <p class="discreto" id="resumo"></p>
+          </div>
+        </div>
+        <div id="alertas"></div>
+        <h3>O que o seu prompt já tem</h3>
+        <ul id="criterios" class="criterios"></ul>
+      </div>
+    </div>
+
+    <div id="bloco-melhorado" class="cartao" hidden>
+      <div class="cabecalho-cartao">
+        <h2>Versão sugerida</h2>
+        <div class="botoes">
+          <button id="btn-ia" class="secundario" type="button" hidden>Melhorar com IA</button>
+          <button class="secundario copiar" data-alvo="saida-melhorada" type="button">Copiar</button>
+        </div>
+      </div>
+      <p class="discreto">Seu texto foi mantido como tarefa. Complete o que está entre [colchetes] antes de usar.</p>
+      <pre id="saida-melhorada" class="saida" tabindex="0"></pre>
+      <div id="saida-ia-bloco" hidden>
+        <h3>Sugestão da IA</h3>
+        <p id="aviso-ia" class="discreto"></p>
+        <pre id="saida-ia" class="saida" tabindex="0"></pre>
+        <button class="secundario copiar" data-alvo="saida-ia" type="button">Copiar sugestão da IA</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MONTAR -->
+  <section id="painel-montar" role="tabpanel" aria-labelledby="aba-montar" class="painel" hidden>
+    <form id="form-montar" class="cartao" novalidate>
+      <fieldset class="tipos">
+        <legend class="rotulo">O que você quer preparar?</legend>
+        <label><input type="radio" name="tipo" value="AULA_DINAMICA" checked> Aula dinâmica</label>
+        <label><input type="radio" name="tipo" value="MATERIAL"> Material para imprimir</label>
+        <label><input type="radio" name="tipo" value="AVALIACAO"> Prova ou avaliação</label>
+        <label><input type="radio" name="tipo" value="ADAPTACAO_INCLUSAO"> Adaptação para inclusão</label>
+        <label><input type="radio" name="tipo" value="OUTRO"> Outra tarefa</label>
+      </fieldset>
+
+      <div class="campos">
+        <label>Disciplina <input name="disciplina" placeholder="Matemática"></label>
+        <label><span>Ano/série <span class="obrigatorio">*</span></span> <input name="anoSerie" required placeholder="6º ano"></label>
+        <label class="largo"><span>Tema <span class="obrigatorio">*</span></span> <input name="tema" required placeholder="frações equivalentes"></label>
+        <label>Habilidade da BNCC <input name="habilidadeBncc" placeholder="EF06MA07 (opcional)"></label>
+        <label>Nº de alunos <input name="numeroAlunos" type="number" min="1" max="200" placeholder="30"></label>
+        <label>Duração <input name="duracao" placeholder="50 minutos"></label>
+        <label data-tipo="AULA_DINAMICA">Estratégia <input name="estrategia" placeholder="escape room, rotação por estações..."></label>
+        <label class="largo">Recursos disponíveis <input name="recursos" placeholder="quadro, papel, celulares dos alunos..."></label>
+        <label class="largo">Formato da resposta <input name="formato" placeholder="deixe em branco para usar o padrão"></label>
+        <label class="largo">Detalhes <textarea name="detalhes" rows="2" placeholder="o que mais a IA precisa saber"></textarea></label>
+        <label class="largo">O que evitar <input name="restricoes" placeholder="Ex.: não use personagens de desenhos"></label>
+      </div>
+      <p id="erro-montar" class="erro" role="alert" hidden></p>
+      <div class="linha-acoes">
+        <span class="discreto">* obrigatório</span>
+        <button class="primario" type="submit">Montar prompt</button>
+      </div>
+    </form>
+
+    <div id="bloco-montado" class="cartao" hidden aria-live="polite">
+      <div class="cabecalho-cartao">
+        <h2>Seu prompt</h2>
+        <div class="botoes">
+          <button id="btn-montado-analisar" class="secundario" type="button">Analisar</button>
+          <button class="secundario copiar" data-alvo="saida-montada" type="button">Copiar</button>
+        </div>
+      </div>
+      <pre id="saida-montada" class="saida" tabindex="0"></pre>
+      <h3>Antes de usar o que a IA devolver, confira</h3>
+      <ul id="lista-checagem" class="checklist"></ul>
+    </div>
+  </section>
+
+  <!-- MODELOS -->
+  <section id="painel-modelos" role="tabpanel" aria-labelledby="aba-modelos" class="painel" hidden>
+    <p class="introducao">Modelos usados na formação com os professores. Troque o ano, o tema e os números pela realidade da sua turma.</p>
+    <div id="lista-modelos" class="modelos"></div>
+  </section>
+
+  <!-- CHECAR -->
+  <section id="painel-checar" role="tabpanel" aria-labelledby="aba-checar" class="painel" hidden>
+    <div class="passos">
+      <article class="cartao passo"><span>1</span><h2>Objetivo</h2><p>Saiba o que você quer antes de pedir: uma aula, uma folha, uma prova. Para que turma e em quanto tempo.</p></article>
+      <article class="cartao passo"><span>2</span><h2>Prompt com contexto</h2><p>Diga o papel da IA, o ano, o tema, os recursos, o formato da resposta e o que evitar. Nunca inclua dados de alunos.</p></article>
+      <article class="cartao passo"><span>3</span><h2>Checagem</h2><p>A IA pode errar com segurança. Confira contas, conceitos, a habilidade da BNCC e se as referências existem.</p></article>
+      <article class="cartao passo"><span>4</span><h2>Autoria</h2><p>Revise, adapte e assuma o material. A IA dá o rascunho; a decisão pedagógica é sua.</p></article>
+    </div>
+    <div class="cartao">
+      <h2>Lista rápida de checagem</h2>
+      <ul class="checklist">
+        <li>Os conceitos e as contas estão corretos?</li>
+        <li>O nível está adequado ao ano e à turma?</li>
+        <li>As fontes ou referências citadas existem de verdade?</li>
+        <li>O gabarito bate com as questões?</li>
+        <li>O tempo e os materiais são viáveis na sua escola?</li>
+        <li>Há algum viés, estereótipo ou conteúdo inadequado?</li>
+        <li>Nenhum dado pessoal de aluno foi enviado à IA?</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Baseado no estudo “Utilização de inteligência artificial por docentes de uma escola pública estadual” (RECIMA21, 2026) — Engenharia da Computação, UNIARA.</p>
+</footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
